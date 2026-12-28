@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#07111c" />
+  <title>Spider-Man: Shadows of New York</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
+</head>
+<body>
+  <main id="game">
+    <canvas id="world"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Shadows of New York"><span class="brand-mark">S</span><span>SHADOWS <i>OF NEW YORK</i></span></a>
+      <div class="district"><span class="live-dot"></span> MANHATTAN <b>·</b> MIDTOWN</div>
+      <button id="pause-open" class="icon-button" aria-label="Pause game"><span>Ⅱ</span></button>
+    </header>
+    <section class="mission-card" id="mission-card">
+      <div class="eyebrow"><span class="eyebrow-line"></span> FRIENDLY NEIGHBORHOOD</div>
+      <h1 id="mission-title">A CITY IN THE<br><em>SHADOWS</em></h1>
+      <p id="mission-copy">New York needs you. Find your rhythm above the streets.</p>
+      <div class="objective"><span class="objective-icon">◎</span><span id="objective-text">Explore the city · follow the signal</span></div>
+    </section>
+    <div class="toast" id="toast"></div>
+    <div class="reticle" id="reticle"><span></span></div>
+    <div class="swing-readout" id="swing-readout"><span class="swing-dot"></span> WEB LINE <b id="speed-value">0</b><small>KM/H</small></div>
+    <div class="bottom-left">
+      <div class="health-row"><span>VITALS</span><div class="health-track"><i id="health-fill"></i></div><b id="health-value">100</b></div>
+      <div class="city-time"><span class="weather-icon">☂</span><span>LIGHT RAIN</span><b>11:42 PM</b></div>
+    </div>
+    <div class="mini-map" aria-label="City minimap"><div class="map-grid"></div><div class="map-streets"></div><div id="map-player" class="map-player"></div><div id="map-crime" class="map-crime"></div><span class="map-label">MIDTOWN</span></div>
+    <div class="controls-hint" id="controls-hint"><span>WASD</span> MOVE <i>·</i> <span>SPACE</span> JUMP <i>·</i> <span>HOLD E</span> SWING <i>·</i> <span>F</span> WEB STRIKE</div>
+    <div class="touch-controls" id="touch-controls">
+      <div class="joystick" id="joystick"><div class="stick-ring"></div><div class="stick-knob" id="stick-knob"></div></div>
+      <div class="touch-actions"><button data-action="web" class="touch-button web-button"><span>◎</span><small>WEB</small></button><button data-action="swing" class="touch-button swing-button"><span>⌁</span><small>SWING</small></button><button data-action="jump" class="touch-button jump-button"><span>↑</span><small>JUMP</small></button><button data-action="attack" class="touch-button attack-button"><span>✦</span><small>STRIKE</small></button></div>
+    </div>
+    <div class="center-notice" id="center-notice"></div>
+    <div class="overlay" id="pause-overlay">
+      <div class="menu-panel">
+        <div class="eyebrow"><span class="eyebrow-line"></span> FRIENDLY NEIGHBORHOOD</div>
+        <h2>TAKE A<br><em>BREATHER.</em></h2>
+        <p>New York will still be here when you're ready.</p>
+        <button id="resume-button" class="primary-button">BACK TO THE CITY <span>→</span></button>
+        <div class="settings-row"><label for="quality-select">VISUAL QUALITY</label><select id="quality-select"><option value="high">HIGH · cinematic</option><option value="balanced">BALANCED · smooth</option></select></div>
+        <div class="settings-row"><label for="weather-toggle">RAIN</label><button id="weather-toggle" class="toggle on">ON</button></div>
+        <div class="menu-foot">WASD MOVE <b>·</b> SPACE JUMP <b>·</b> E SWING <b>·</b> F WEB STRIKE</div>
+      </div>
+    </div>
+    <div id="loading" class="loading"><div class="loading-logo">S</div><div class="loading-copy">NEW YORK IS WAITING<span></span></div></div>
+  </main>
+  <script type="module" src="game.js"></script>
+  <script>
+    // Never leave the experience stuck behind the loader if module startup fails.
+    window.setTimeout(() => document.querySelector('#loading')?.classList.add('done'), 10000);
+  </script>
+</body>
+</html>
